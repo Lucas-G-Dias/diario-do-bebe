@@ -41,6 +41,7 @@ const BADGES=[
  ['enx50','bag','var(--feed)','Enxoval','Metade do enxoval','Metade da lista pronta',g=>[g.enxPct,50]],
  ['enx75','bag','var(--feed)','Enxoval','Quase lá','75% da lista pronta',g=>[g.enxPct,75]],
  ['enx100','bag','var(--feed)','Enxoval','Enxoval completo','Toda a lista pronta',g=>[g.enxPct,100]],
+ ['bolsaE','bag','var(--impact)','Enxoval','Bolsa pronta','Todos os essenciais na bolsa maternidade',g=>{const t=bolsaStats(S.bolsa||[]);return[t.essDone,Math.max(1,t.ess)]}],
  ['gift10','heart','var(--health)','Enxoval','Muito amado','Ganhe 10 itens de presente',g=>[g.gifts,10]],
  ['foto1','image','var(--feed)','Memórias','Primeira foto','Guarde uma foto no álbum',g=>[S.photos.length,1]],
  ['foto25','image','var(--feed)','Memórias','25 memórias','Guarde 25 fotos',g=>[S.photos.length,25]],

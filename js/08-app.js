@@ -1,5 +1,5 @@
 /* ============ render (v2: app com navegação inferior) ============ */
-const PAGES={inicio:'Início',diario:'Diário',sons:'Sons',menu:'Menu',estoque:'Estoque',crescimento:'Crescimento',agenda:'Agenda',exames:'Exames',saude:'Vacinas e saúde',fases:'Fase e marcos',ajustes:'Ajustes',tutorial:'Central de ajuda',consulta:'Para a consulta',guia:'Guia dos pais',alimentos:'Introdução alimentar',ajuda:'Central de ajuda',conquistas:'Conquistas',album:'Álbum',fraldas:'Fraldas e lenços',enxoval:'Enxoval'};
+const PAGES={inicio:'Início',diario:'Diário',sons:'Sons',menu:'Menu',estoque:'Estoque',crescimento:'Crescimento',agenda:'Agenda',exames:'Exames',saude:'Vacinas e saúde',fases:'Fase e marcos',ajustes:'Ajustes',tutorial:'Central de ajuda',consulta:'Para a consulta',guia:'Guia dos pais',bolsa:'Bolsa maternidade',alimentos:'Introdução alimentar',ajuda:'Central de ajuda',conquistas:'Conquistas',album:'Álbum',fraldas:'Fraldas e lenços',enxoval:'Enxoval'};
 const ALIAS={hoje:'inicio',registros:'diario'};
 const pageOf=t=>{t=ALIAS[t]||t;return PAGES[t]?t:'inicio'};
 const TABS=Object.entries(PAGES);
@@ -102,6 +102,7 @@ VIEWS.menu=()=>{
   ${T('crescimento','growth','var(--growth)','Crescimento',g?`${num(g.w,2)} kg em ${fmtD(dateOnly(g.date))}`:'Peso, altura e curvas')}</div>
  <div class="mgroup"><div class="label">Casa</div>
   ${T('fraldas','diaper','var(--diaper)','Fraldas e lenços',d.items.length?`${d.total} fraldas ${activeSize()||''} · uns ${Math.floor(d.days||0)} dias`:'Quantidade por tamanho e lenços',d.st==='bad'||d.st==='warn'?'!':'')}
+  ${T('bolsa','bag','var(--impact)','Bolsa maternidade',(S.bolsa||[]).length?(()=>{const t=bolsaStats(S.bolsa);return `${Math.round(t.done/t.n*100)}% pronta${t.ess-t.essDone?` · faltam ${t.ess-t.essDone} essenciais`:''}`})():'Checklist para a maternidade')}
   ${T('enxoval','bag','var(--feed)','Enxoval',S.enx.length?(()=>{const t=enxStats(S.enx);return `${Math.round(t.done/t.n*100)}% pronto · faltam ${t.n-t.done}`})():'Lista sugerida e sua própria lista')}
   ${T('estoque','box','var(--other)','Estoque',S.inv.filter(i=>i.cat!=='fralda'&&i.cat!=='lenco').length?`${S.inv.filter(i=>i.cat!=='fralda'&&i.cat!=='lenco').length} itens · lista de compras`:'Higiene, remédios e outros itens',shopping().length?String(shopping().length):'')}</div>
  <div class="mgroup"><div class="label">Bebê</div>

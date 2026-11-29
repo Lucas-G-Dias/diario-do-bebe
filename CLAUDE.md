@@ -52,6 +52,8 @@ Toda a interface e as mensagens são em português do Brasil.
 | `js/28-ilustras-alimentos.js` | ilustrações próprias dos 48 alimentos (`foodArt(nome)`) |
 | `js/29-dicas-alimentos.js` | como oferecer cada alimento por idade (`FTIP`) e formatos seguros (`CUTS`) |
 | `js/30-ilustras.js` | ilustrações de reações, grupos do Guia, marcos e lojas (`ill(nome)`) |
+| `js/31-bolsa-lista.js` | bolsa maternidade: lista sugerida (67 itens, 6 grupos, prioridade) e ilustrações |
+| `js/32-bolsa.js` | bolsa maternidade: checklist editável, filtros, enviar o que falta |
 | `supabase/emails-pt.json` | e-mails em português (aplicar depois de configurar o SMTP) |
 | `css/identidade.css` | cores 60/30/10 (`--impact` papaya só para ação e comemoração), tour, ajuda, conquistas |
 | `js/14-boot.js` | assinaturas de dados, carregar família, início do app (sempre o último) |

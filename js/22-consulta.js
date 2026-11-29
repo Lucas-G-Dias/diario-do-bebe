@@ -1,4 +1,4 @@
-Object.assign(S,{questions:[],dev:{},foods:[]});
+Object.assign(S,{questions:[],dev:{},foods:[],bolsa:[]});
 /* ============ Para a consulta: perguntas ao pediatra + resumo pronto dos últimos 14 dias + backup ============ */
 function visitSummary(days=14){
  const now=Date.now(),from=dayStart(now)-(days-1)*DAY,ev=allEv().filter(e=>e.start>=from&&e.start<=now),per=x=>(x/days).toFixed(1).replace('.',',');
